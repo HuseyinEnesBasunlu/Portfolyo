@@ -3,99 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hüseyin Enes Başunlu | Portfolyo</title>
-  <meta name="description" content="Selçuk Üniversitesi Bilgisayar Mühendisliği öğrencisi Hüseyin Enes Başunlu'nun portfolyosu.">
+  <title>Hüseyin Enes Başunlu | Yazılım Geliştirici Adayı</title>
+  <meta name="description" content="Bilgisayar mühendisliği öğrencisi Hüseyin Enes Başunlu’nun projeleri, yetenekleri ve iletişim bilgileri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
   <header class="ust">
-    <h1>Hüseyin Enes Başunlu</h1>
-    <div class="okul">
-      <img src="img/selcuk.png" alt="" onerror="this.remove()">
-      <span>Selçuk Üniversitesi Bilgisayar Mühendisliği Öğrencisi</span>
-    </div>
+    <a class="marka" href="#ana-sayfa" aria-label="Ana sayfa">HEB</a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#ana-sayfa">Ana Sayfa</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#yetenekler">Yetenekler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button id="tema" class="tema" type="button" aria-label="Açık/koyu tema"></button>
   </header>
 
-  <main class="icerik">
-    <section id="ana-sayfa" class="sayfa aktif">
-      <div class="hakkimda">
-        <h2>Hakkımda:</h2>
-        <div class="metin">
-          <p><strong>Merhaba! Ben Hüseyin Enes Başunlu.</strong></p>
-          <p>Selçuk Üniversitesi Bilgisayar Mühendisliği öğrencisi ve teknoloji dünyasında sürekli kendini geliştirmeyi hedefleyen tutkulu bir yazılım geliştirici adayıyım. Lise yıllarımdan (İzmir Çınarlı Anadolu Teknik Lisesi) itibaren bilgisayar ve yazılım dünyasının içinde yer alarak temellerimi güçlü bir şekilde attım.</p>
-          <p>Eğitim hayatım boyunca teorik bilgiyi pratiğe dönüştürmeye odaklandım; bu süreçte Barkomatik bünyesinde gerçekleştirdiğim staj deneyimiyle stok ve satış sistemleri üzerine çalışarak gerçek dünya projelerinde yer alma fırsatı buldum.</p>
-          <p>Şu anda HUAWEI Student Developers (HSD) Türkiye topluluğunun aktif bir parçası olarak teknoloji ekosistemine katkı sunuyor, aynı zamanda Python ve çeşitli yazılım teknolojileri üzerine kendimi geliştirmeye, yeni projeler üretmeye devam ediyorum. Yenilikçi projelere katkı sağlamak, öğrenmek ve üretmek için her zaman heyecanlıyım!</p>
+  <main>
+    <section id="ana-sayfa" class="hero">
+      <div class="hero-metin">
+        <p class="selam">Merhaba, ben</p>
+        <h1>Hüseyin Enes Başünlü</h1>
+        <p class="rol">Bilgisayar mühendisliği öğrencisi. Python, mobil ve gömülü sistemlerle üretiyorum.</p>
+        <p class="ozet">Fikirleri çalışan ürünlere çevirmeyi seviyorum: oyun, mobil uygulama, web ve donanım projeleri geliştiriyorum.</p>
+        <div class="butonlar">
+          <a class="btn ana" href="#projeler">Projelerime göz at</a>
+          <a class="btn" href="#iletisim">İletişime geç</a>
         </div>
       </div>
-
-      <div class="slider" aria-roledescription="carousel" aria-label="Fotoğraflar">
-        <img id="slayt-foto" src="img/foto1.jpg" alt="Hüseyin Enes Başunlu">
+      <div class="slider" aria-label="Fotoğraflar">
+        <div id="slayt" class="slayt"></div>
         <div id="noktalar" class="noktalar"></div>
       </div>
     </section>
 
-    <!-- PROJELER -->
-    <section id="projeler" class="sayfa">
-      <div class="kutu">
-        <h2>Projelerim:</h2>
-        <div class="proje-izgara">
-          <article>
-            <h3><img src="img/unity.png" alt="" onerror="this.remove()">Unity</h3>
-            <p><strong>2D Ninja Oyunu</strong> – Unity, C# Karakter mekanikleri, seviye tasarımı ve oyun fiziği üzerine odaklanılarak geliştirilmiş 2 boyutlu aksiyon/platform oyunu.</p>
-          </article>
-          <article>
-            <h3><img src="img/arduino.png" alt="" onerror="this.remove()">Arduino</h3>
-            <p><strong>Sinyal İletim / Uyarı Cihazı</strong> – Arduino, gömülü sistemler donanım ve yazılım entegrasyonu sağlanarak belirli koşullarda sinyal üretimi ve kontrolü gerçekleştiren mikrodenetleyici tabanlı cihaz prototipi.</p>
-          </article>
-          <article>
-            <h3><img src="img/android.png" alt="" onerror="this.remove()">Android Studio</h3>
-            <p><strong>Mobil Takip Sistemi</strong> – Android Studio Android platformu için geliştirilmiş, süreç ve veri takibini kolaylaştırmaya odaklanan kullanıcı dostu bir mobil uygulama.</p>
-          </article>
-          <article>
-            <h3><img src="img/web.png" alt="" onerror="this.remove()">Web Develop</h3>
-            <p><strong>Web Tabanlı Not Uygulaması</strong> – Web geliştirme kullanıcılarının günlük notlarını düzenli bir şekilde oluşturabildiği, saklayabildiği ve yönetebildiği web tabanlı bir üretkenlik uygulaması.</p>
-          </article>
+    <section id="hakkimda" class="bolum">
+      <h2>Hakkımda</h2>
+      <div class="iki">
+        <div class="yazi">
+          <p>Selçuk Üniversitesi’nde bilgisayar mühendisliği okuyorum ve teknoloji dünyasında kendimi sürekli geliştirmeyi hedefleyen bir yazılım geliştirici adayıyım. Lise yıllarımdan beri bilgisayar ve yazılımın içinde olduğum için temellerimi güçlü attım.</p>
+          <p>Teorik bilgiyi pratiğe dönüştürmeye odaklanıyorum. Barkomatik’te yaptığım stajda stok ve satış sistemleri üzerinde çalışarak gerçek projelerde yer aldım.</p>
+          <p>Şu anda HUAWEI Student Developers (HSD) Türkiye topluluğunun aktif bir üyesiyim; Python ve farklı teknolojilerle yeni projeler üretmeye devam ediyorum. Öğrenmek ve üretmek için her zaman heyecanlıyım.</p>
         </div>
-
-        <div class="yetenekler">
-          <h3>Yetenekler:</h3>
-          <ul>
-            <li><b>Python:</b> Algoritma geliştirme, veri işleme ve temel yazılım projeleri için kullandım (orta seviye).</li>
-            <li><b>C#:</b> Nesne yönelimli programlama ve Unity oyun geliştirme süreçlerinde kullandım (orta seviye).</li>
-            <li><b>Java / Kotlin:</b> Android tabanlı mobil uygulama geliştirme sürecinde kullandım (temel seviye).</li>
-            <li><b>C / C++:</b> Mikrodenetleyici programlama ve gömülü sistem uygulamaları süreçlerinde kullandım (temel seviye).</li>
-            <li><b>Android Studio:</b> Mobil uygulama arayüz tasarımı, veri takibi ve temel sistem mimarisi oluşturma.</li>
-            <li><b>Veritabanı Yönetimi (SQL):</b> Uygulamalar için veri saklama, sorgulama ve temel veritabanı kurgusu.</li>
-            <li><b>Unity Oyun Motoru:</b> 2D oyun mekanikleri, karakter kontrolü, seviye tasarımı ve oyun fiziği kurgulama.</li>
-            <li><b>Arduino &amp; Gömülü Sistemler:</b> Donanım-yazılım entegrasyonu, sensör kullanımı ve sinyal kontrol sistemleri geliştirme.</li>
-            <li><b>Geliştirme Ortamları (IDE):</b> Visual Studio Code, Android Studio, Unity Editor, Arduino IDE.</li>
-            <li><b>Versiyon Kontrol &amp; İşletim Sistemleri:</b> Git, GitHub, Linux ve Windows çalışma ortamlarını kullandım.</li>
-          </ul>
-        </div>
+        <dl class="bilgi">
+          <div><dt>Eğitim</dt><dd>Selçuk Üniversitesi, Bilgisayar Mühendisliği</dd></div>
+          <div><dt>Lise</dt><dd>İzmir Çınarlı Anadolu Teknik Lisesi</dd></div>
+          <div><dt>Staj</dt><dd>Barkomatik, stok ve satış sistemleri</dd></div>
+          <div><dt>Topluluk</dt><dd>HUAWEI Student Developers Türkiye, proje komisyon üyesi</dd></div>
+          <div><dt>Konum</dt><dd>Konya, Türkiye</dd></div>
+        </dl>
       </div>
     </section>
-    <nav class="menu" aria-label="Ana menü">
-      <a href="#ana-sayfa" data-sayfa="ana-sayfa" class="aktif">Ana Sayfa</a>
-      <a href="#projeler" data-sayfa="projeler">Projeler</a>
-      <a href="https://www.linkedin.com/in/KULLANICI-ADIN/" target="_blank" rel="noopener">Linkedin</a>
-      <a href="https://github.com/HuseyinEnesBasunlu" target="_blank" rel="noopener">Github</a>
-      <a href="mailto:EPOSTA@ORNEK.COM">Mail</a>
-      <a href="https://medium.com/@KULLANICI-ADIN" target="_blank" rel="noopener">Medium</a>
-    </nav>
+
+    <section id="projeler" class="bolum">
+      <h2>Projeler</h2>
+      <div id="proje-liste" class="proje-izgara"></div>
+    </section>
+
+    <section id="yetenekler" class="bolum">
+      <h2>Yetenekler</h2>
+      <div id="yetenek-liste" class="yetenek-izgara"></div>
+      <h3>Sertifikalar</h3>
+      <div id="sertifika-liste" class="sertifika-izgara"></div>
+    </section>
+
+    <section id="iletisim" class="bolum">
+      <h2>Bana ulaşabileceğiniz kanallar</h2>
+      <p class="alt-yazi">Proje, staj ya da iş birliği için yazabilirsiniz.</p>
+      <div id="kanal-liste" class="kanal-izgara"></div>
+    </section>
   </main>
 
   <footer class="alt">
-    <div class="konum">
-      <p>📍 Konum: Konya, Türkiye</p>
-      <p>HUAWEI Student Developers (HSD)</p>
-      <p>Proje komisyon üyesi</p>
+    <div class="alt-ust">
+      <div>
+        <strong class="alt-marka">Hüseyin Enes Başünlü</strong>
+        <p>Bilgisayar mühendisliği öğrencisi ve yazılım geliştirici adayı.</p>
+      </div>
+      <nav aria-label="Alt menü">
+        <h4>Sayfalar</h4>
+        <a href="#ana-sayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#projeler">Projeler</a><a href="#yetenekler">Yetenekler</a><a href="#iletisim">İletişim</a>
+      </nav>
+      <div>
+        <h4>İletişim</h4>
+        <div id="alt-linkler" class="alt-linkler"></div>
+        <p class="konum">Konya, Türkiye</p>
+      </div>
     </div>
-    <div class="logolar">
-      <a href="https://www.linkedin.com/in/hüseyin-enes-başünlü" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/linkedin.png" alt="LinkedIn"></a>
-      <a href="https://github.com/HuseyinEnesBasunlu" target="_blank" rel="noopener" aria-label="GitHub"><img src="img/github.png" alt="GitHub"></a>
-      <a href="mailto:EPOSTA@ORNEK.COM" aria-label="E-posta"><img src="img/gmail.png" alt="Gmail"></a>
-      <a href="https://medium.com/@KULLANICI-ADIN" target="_blank" rel="noopener" aria-label="Medium"><img src="img/medium.png" alt="Medium"></a>
-      <a href="https://developer.huawei.com/consumer/tr/" target="_blank" rel="noopener" aria-label="HSD"><img src="img/hsd.png" alt="HSD"></a>
+    <div class="alt-alt">
+      <a href="#ana-sayfa">Başa dön</a>
     </div>
   </footer>
 
