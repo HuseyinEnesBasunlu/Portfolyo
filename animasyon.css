@@ -8,8 +8,6 @@
 .menu a.aktif { color: var(--yazi); border-color: var(--vurgu); }
 
 .hero { position: relative; isolation: isolate; }
-.hero::before { content: ""; position: absolute; z-index: -1; width: min(480px, 70vw); aspect-ratio: 1; right: -4%; top: 12%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--vurgu) 26%, transparent), transparent 68%); animation: isik 14s ease-in-out infinite alternate; }
-@keyframes isik { from { transform: translate(0, 0) scale(1); } to { transform: translate(-50px, 36px) scale(1.18); } }
 
 .yazan { margin: 0.9rem 0 0; min-height: 1.7em; font: 700 clamp(1.1rem, 2.4vw, 1.5rem) var(--font-baslik); color: var(--vurgu-metin); }
 .imlec { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; background: currentColor; vertical-align: -0.15em; animation: yan 1s steps(1) infinite; }
@@ -34,8 +32,60 @@
 .proje, .yetenek, .sertifika { transition: transform 0.2s, border-color 0.2s; }
 .proje:hover, .yetenek:hover, .sertifika:hover { transform: translateY(-4px); border-color: var(--vurgu); }
 
-@media (max-width: 800px) { .hero::before { right: -20%; } .kod-kart { max-width: 380px; } }
+@media (max-width: 800px) { .kod-kart { max-width: 380px; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .kod-kart, .imlec { animation: none; }
-  .gizli { opacity: 1; transform: none; transition: none; }
+  .kod-kart, .imlec { animation: none; }
+  .gizli { opacity: 1; transform: none; transition: none; } }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+
+
+.proje-izgara    { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.yetenek-izgara  { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.sertifika-izgara{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.kanal-izgara    { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+.hero { min-height: calc(100svh - 70px); }
+.hero h1 { overflow-wrap: anywhere; }
+
+
+@media (hover: none) {
+  .proje:hover, .yetenek:hover, .sertifika:hover,
+  .kanal:hover, .btn:hover { transform: none; }
+  .proje:hover .proje-gorsel img { transform: none; }
+}
+
+@media (max-width: 800px) {
+  html { scroll-padding-top: 110px; }
+
+  .ust {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  .menu { scrollbar-width: none; gap: 1.1rem; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { padding: 0.65rem 0.2rem; }          
+  .tema { padding: 0.5rem 0.9rem; min-height: 40px; }
+
+  .hero { min-height: auto; padding: 2rem 0 1rem; }
+  .rol, .ozet { max-width: none; }
+  .butonlar .btn { flex: 1 1 100%; text-align: center; padding: 0.9rem 1.2rem; }
+
+  .kod-kart { max-width: 100%; }
+  .kod-kart pre { font-size: 0.78rem; min-height: 14em; padding: 1rem; overflow-wrap: anywhere; }
+
+  .bolum { padding-top: 3rem; }
+  .proje-butonlar .btn { flex: 1; text-align: center; }
+  .yetenek li { flex-wrap: wrap; }
+  .kanal { padding: 1rem; }
+
+  .alt { padding: 2.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 400px) {
+  main { padding: 0 0.9rem; }
+  .hero h1 { font-size: 2.1rem; }
+  .bilgi { padding: 0.3rem 1rem; }
+  .alt-alt { flex-direction: column; text-align: center; }
 }
