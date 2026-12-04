@@ -1,8 +1,7 @@
-
 const LINKLER = {
   github:   "https://github.com/HuseyinEnesBasunlu",
-  linkedin: "https://www.linkedin.com/in/h%C3%BCseyin-enes-ba%C5%9F%C3%BCnl%C3%BC-7b11a8238/",  
-  medium:   "https://medium.com/@huseyinenesbasunlu70",  
+  linkedin: "https://www.linkedin.com/in/h%C3%BCseyin-enes-ba%C5%9F%C3%BCnl%C3%BC-7b11a8238/",
+  medium:   "https://medium.com/@huseyinenesbasunlu70",
   eposta:   "huseyinenesbasunlu70@gmail.com",
   hsd:      "https://developer.huawei.com/consumer/tr/",
 };
@@ -29,13 +28,10 @@ const YETENEKLER = [
 ];
 
 const SERTIFIKALAR = [
-  { ad: "Phython Giriş", veren: "Global Al Hub", yil: "2022", link: "",},
+  { ad: "Python Giriş", veren: "Global Al Hub", yil: "2022", link: "" },
   { ad: "Sertifika adı", veren: "Veren kurum", yil: "2026", link: "", taslak: true },
   { ad: "Sertifika adı", veren: "Veren kurum", yil: "2026", link: "", taslak: true },
 ];
-
-const FOTOLAR = ["img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg", "img/foto4.jpg", "img/foto5.jpg"];
-const SLAYT_SURESI = 15000; // 15 saniye
 
 const $ = (id) => document.getElementById(id);
 const el = (etiket, sinif, html) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (html) e.innerHTML = html; return e; };
@@ -58,26 +54,6 @@ tema.addEventListener("click", () => {
   temaYaz();
 });
 temaYaz();
-
-const slayt = $("slayt"), noktaKutu = $("noktalar");
-let aktif = 0, zamanlayici;
-const kareler = FOTOLAR.map((src, i) => {
-  const k = el("div", "kare" + (i === 0 ? " aktif" : ""));
-  const img = el("img"); img.src = src; img.alt = "Hüseyin Enes Başunlu, fotoğraf " + (i + 1); img.loading = i ? "lazy" : "eager";
-  img.onerror = () => { img.remove(); k.classList.add("bos"); k.innerHTML = "<span>HEB</span>"; };
-  k.appendChild(img); slayt.appendChild(k); return k;
-});
-const noktalar = FOTOLAR.map((_, i) => {
-  const b = el("button"); b.type = "button"; b.setAttribute("aria-label", (i + 1) + ". fotoğraf");
-  b.onclick = () => { git(i); baslat(); }; noktaKutu.appendChild(b); return b;
-});
-function git(i) {
-  aktif = i;
-  kareler.forEach((k, j) => k.classList.toggle("aktif", j === i));
-  noktalar.forEach((n, j) => n.classList.toggle("aktif", j === i));
-}
-function baslat() { clearInterval(zamanlayici); zamanlayici = setInterval(() => git((aktif + 1) % FOTOLAR.length), SLAYT_SURESI); }
-git(0); baslat();
 
 PROJELER.forEach((p) => {
   const kart = el("article", "proje");
@@ -120,4 +96,79 @@ KANALLAR.forEach(([k, ad, aciklama, ikon]) => {
   const f = el("a", "", ad); f.href = a.href; if (k !== "eposta") { f.target = "_blank"; f.rel = "noopener"; }
   $("alt-linkler").appendChild(f);
 });
-$("yil").textContent = new Date().getFullYear();
+
+const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const ROLLER = ["yazılım geliştirici adayı", "oyun geliştirici", "mobil uygulama geliştirici", "gömülü sistem meraklısı", "HSD topluluk üyesi"];
+const yazan = $("yazan");
+if (yazan && !azHareket) {
+  let r = 0, c = 0, siliyor = false;
+  (function dongu() {
+    const kelime = ROLLER[r];
+    c += siliyor ? -1 : 1;
+    yazan.textContent = kelime.slice(0, c);
+    let bekle = siliyor ? 35 : 70;
+    if (!siliyor && c === kelime.length) { siliyor = true; bekle = 1600; }
+    else if (siliyor && c === 0) { siliyor = false; r = (r + 1) % ROLLER.length; bekle = 300; }
+    setTimeout(dongu, bekle);
+  })();
+}
+
+const KOD = [
+  ["const ", "k"], ["huseyin", ""], [" = {\n", "p"],
+  ["  okul: ", ""], ['"Selçuk Üniversitesi"', "s"], [",\n", "p"],
+  ["  bolum: ", ""], ['"Bilgisayar Mühendisliği"', "s"], [",\n", "p"],
+  ["  topluluk: ", ""], ['"HSD Türkiye"', "s"], [",\n", "p"],
+  ["  odak: ", ""], ['["Python", "Mobil", "Gömülü"]', "s"], [",\n", "p"],
+  ["  konum: ", ""], ['"Konya"', "s"], [",\n", "p"],
+  ["  hedef: ", ""], ['"öğren, üret, paylaş"', "s"], [",\n", "p"],
+  ["};", "p"],
+];
+const pre = $("kod");
+if (pre) {
+  const harfler = [];
+  KOD.forEach(([metin, sinif]) => [...metin].forEach((h) => harfler.push([h, sinif])));
+  const imlec = el("span", "imlec");
+  pre.appendChild(imlec);
+  let i = 0, son = null;
+  const ekle = () => {
+    const [h, sinif] = harfler[i++];
+    if (!son || son.className !== sinif) { son = el("span", sinif); pre.insertBefore(son, imlec); }
+    son.textContent += h;
+  };
+  if (azHareket) { while (i < harfler.length) ekle(); }
+  else setTimeout(() => {
+    const t = setInterval(() => { ekle(); if (i >= harfler.length) clearInterval(t); }, 32);
+  }, 600);
+}
+
+if (!azHareket && "IntersectionObserver" in window) {
+  const gozcu = new IntersectionObserver((kayitlar) => {
+    kayitlar.forEach((k) => {
+      if (!k.isIntersecting) return;
+      const e = k.target;
+      e.classList.add("gor");
+      gozcu.unobserve(e);
+      setTimeout(() => { e.classList.remove("gizli", "gor"); e.style.transitionDelay = ""; }, 1300);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".bolum h2, .bolum h3, .yazi p, .bilgi, .proje, .yetenek, .sertifika, .kanal, .alt-ust > *").forEach((e) => {
+    const sira = [...e.parentElement.children].indexOf(e);
+    e.style.transitionDelay = Math.min(sira, 4) * 90 + "ms";
+    e.classList.add("gizli");
+    gozcu.observe(e);
+  });
+}
+
+const bolumler = [...document.querySelectorAll("main section[id]")];
+const menuLinkleri = [...document.querySelectorAll(".menu a")];
+function kaydirma() {
+  const h = document.documentElement;
+  const oran = h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1);
+  $("ilerleme").style.setProperty("--ilerle", oran.toFixed(3));
+  let id = bolumler[0].id;
+  bolumler.forEach((b) => { if (b.getBoundingClientRect().top <= 140) id = b.id; });
+  menuLinkleri.forEach((a) => a.classList.toggle("aktif", a.getAttribute("href") === "#" + id));
+}
+addEventListener("scroll", kaydirma, { passive: true });
+kaydirma();
